@@ -440,17 +440,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7985876820177867850 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 526408294256954890, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
-  m_PrefabInstance: {fileID: 8395321788703594632}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b5bf2f4178d6d24887031f105f12574, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoreUI
 --- !u!1001 &8395321788703594632
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -583,6 +572,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3025613583108029354, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5626849354721000366, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -607,10 +600,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5688882961096050133, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
-      propertyPath: '_uiWindows.Array.data[4]'
-      value: 
-      objectReference: {fileID: 7985876820177867850}
     - target: {fileID: 5837733944349151440, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

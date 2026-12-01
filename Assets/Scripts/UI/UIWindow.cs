@@ -1,6 +1,7 @@
 using DG.Tweening;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Clase base para todas las ventanas de UI en la escena.
@@ -10,10 +11,12 @@ public class UIWindow : MonoBehaviour
 {
     [Header("Data")]
     [SerializeField] private string _id;
+
     [Header("UI Settings")]
     [SerializeField] private RectTransform _canvasRectTransform;
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private bool _hideOnStart;
+    [SerializeField] private Button _closeButton;
 
     [Header("Animation Settings")]
     [SerializeField] private float showDuration = 0.5f;
@@ -28,56 +31,75 @@ public class UIWindow : MonoBehaviour
 
     void Start()
     {
-        
         Initialize();
     }
 
-    
     public virtual void Initialize()
     {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.RegisterWindow(this);
+        }
+
+        if (_closeButton != null)
+        {
+            _closeButton.onClick.AddListener(() => Hide());
+        }
+
         if (_hideOnStart)
         {
             Hide(true);
         }
     }
 
+    protected virtual void OnDestroy()
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.UnregisterWindow(this);
+        }
+    }
+
     [Button("Show")]
     public virtual void Show(bool instant = false)
     {
-        
+        RectTransform rectTransform = _canvasGroup.GetComponent<RectTransform>();
+        rectTransform.DOKill();
+
         if (instant)
         {
-            
+            rectTransform.localScale = Vector3.one;
             _canvasRectTransform.gameObject.SetActive(true);
         }
-        
         else
         {
-            CanvasGroup.transform.localScale = Vector3.zero;
+            rectTransform.localScale = Vector3.zero;
             _canvasRectTransform.gameObject.SetActive(true);
-            RectTransform rectTransform = _canvasGroup.GetComponent<RectTransform>();
-            rectTransform.DOScale(Vector3.one, showDuration).SetEase(showEase);
+            rectTransform.DOScale(Vector3.one, showDuration)
+                .SetEase(showEase)
+                .SetUpdate(true);
         }
     }
 
     [Button("Hide")]
     public virtual void Hide(bool instant = false)
     {
-        
+        RectTransform rectTransform = _canvasGroup.GetComponent<RectTransform>();
+        rectTransform.DOKill();
+
         if (instant)
         {
             _canvasRectTransform.gameObject.SetActive(false);
         }
-        
         else
         {
-            RectTransform rectTransform = _canvasGroup.GetComponent<RectTransform>();
-            rectTransform.DOScale(Vector3.zero, hideDuration).SetEase(hideEase).OnComplete(() =>
-            {
-                _canvasRectTransform.gameObject.SetActive(false);
-            });
+            rectTransform.DOScale(Vector3.zero, hideDuration)
+                .SetEase(hideEase)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    _canvasRectTransform.gameObject.SetActive(false);
+                });
         }
     }
-
-
 }

@@ -2,13 +2,10 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 
-
 public class UIManager : MonoBehaviour
 {
-    
     [SerializeField] private List<UIWindow> _uiWindows;
 
-    
     public List<UIWindow> UIWindows => _uiWindows;
 
     public static UIManager Instance { get; private set; }
@@ -24,6 +21,22 @@ public class UIManager : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
     }
 
+    public void RegisterWindow(UIWindow window)
+    {
+        if (window != null && !_uiWindows.Contains(window))
+        {
+            _uiWindows.Add(window);
+        }
+    }
+
+    public void UnregisterWindow(UIWindow window)
+    {
+        if (window != null && _uiWindows.Contains(window))
+        {
+            _uiWindows.Remove(window);
+        }
+    }
+
     public void ShowWindow(string windowName)
     {
         foreach (var window in _uiWindows)
@@ -32,17 +45,13 @@ public class UIManager : MonoBehaviour
             {
                 Debug.Log($"Showing window: {windowName}");
                 window.Show();
-                break;
-            }
-            else
-            {
-                Debug.LogError("Window not found: " + windowName);
+                return;
             }
         }
+
+        Debug.LogError("Window not found: " + windowName);
     }
 
-    
-    
     public void HideWindow(string windowName)
     {
         foreach (var window in _uiWindows)
@@ -51,14 +60,10 @@ public class UIManager : MonoBehaviour
             {
                 Debug.Log($"Hiding window: {windowName}");
                 window.Hide();
-                break;
-            }
-            else
-            {
-                Debug.LogError("Window not found: " + windowName);
+                return;
             }
         }
-    }
 
-    
+        Debug.LogError("Window not found: " + windowName);
+    }
 }
