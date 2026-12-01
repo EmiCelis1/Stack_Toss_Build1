@@ -6,6 +6,7 @@ public class LoseLife : MonoBehaviour
     [SerializeField] private string blockTag = "Block";
 
     public event Action<GameObject> OnBlockFallen;
+    private GameObject lastProcessedBlock;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,6 +15,9 @@ public class LoseLife : MonoBehaviour
         GameObject block = collision.attachedRigidbody != null
             ? collision.attachedRigidbody.gameObject
             : collision.gameObject;
+
+        if (block == lastProcessedBlock) return;
+        lastProcessedBlock = block;
 
         OnBlockFallen?.Invoke(block);
         Destroy(block);

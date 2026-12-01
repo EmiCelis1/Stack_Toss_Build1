@@ -324,14 +324,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7944621262782476978}
-  - component: {fileID: 7676345399954864546}
+  - component: {fileID: 6486883808694758887}
   m_Layer: 0
   m_Name: 'PauseUI '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7944621262782476978
 Transform:
   m_ObjectHideFlags: 0
@@ -340,7 +340,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3507524783015911610}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 473.5245, y: 1441.535, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -348,7 +348,7 @@ Transform:
   - {fileID: 4524061737489306172}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7676345399954864546
+--- !u!114 &6486883808694758887
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -357,9 +357,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3507524783015911610}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8adb5989ea6a87249a4e9eba8851d73e, type: 3}
+  m_Script: {fileID: 11500000, guid: c03e0878b5edd1e4cbe27c1f99613761, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PopupUI
+  m_EditorClassIdentifier: Assembly-CSharp::PauseUI
   _id: pauseui
   _canvasRectTransform: {fileID: 4524061737489306172}
   _canvasGroup: {fileID: 4999800665266630861}
@@ -369,7 +369,12 @@ MonoBehaviour:
   hideDuration: 0.5
   showEase: 27
   hideEase: 26
-  _confirmExitButton: {fileID: 0}
+  _resumeButton: {fileID: 8877794740687878167}
+  _settingsButton: {fileID: 432111534153041015}
+  _menuButton: {fileID: 6527064052658732629}
+  _settingsWindowId: settingsui
+  _menuWindowId: menuui
+  _menuSceneName: MenuScene
 --- !u!1 &5399916256386018607
 GameObject:
   m_ObjectHideFlags: 0
