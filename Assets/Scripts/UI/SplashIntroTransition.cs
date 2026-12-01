@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace StackTossUI
@@ -5,6 +6,7 @@ namespace StackTossUI
     public class SplashIntroTransition : MonoBehaviour
     {
         public static bool PlayIntroFromSplash { get; set; }
+        public event Action OnFinished;
 
         private void Awake()
         {
@@ -19,9 +21,11 @@ namespace StackTossUI
             }
         }
 
-        // Este método lo llamará el AnimationEvent al final del clip de apertura
+        // Llamado por el AnimationEvent al final del clip de apertura
         public void OnTransitionFinished()
         {
+            OnFinished?.Invoke();
+            OnFinished = null;
             gameObject.SetActive(false);
         }
     }

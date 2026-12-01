@@ -21,6 +21,22 @@ public class UIManager : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
     }
 
+    public void RegisterWindow(UIWindow window)
+    {
+        if (window != null && !_uiWindows.Contains(window))
+        {
+            _uiWindows.Add(window);
+        }
+    }
+
+    public void UnregisterWindow(UIWindow window)
+    {
+        if (window != null && _uiWindows.Contains(window))
+        {
+            _uiWindows.Remove(window);
+        }
+    }
+
     public void ShowWindow(string windowName)
     {
         foreach (var window in _uiWindows)

@@ -36,6 +36,11 @@ public class UIWindow : MonoBehaviour
 
     public virtual void Initialize()
     {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.RegisterWindow(this);
+        }
+
         if (_closeButton != null)
         {
             _closeButton.onClick.AddListener(() => Hide());
@@ -44,6 +49,14 @@ public class UIWindow : MonoBehaviour
         if (_hideOnStart)
         {
             Hide(true);
+        }
+    }
+
+    protected virtual void OnDestroy()
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.UnregisterWindow(this);
         }
     }
 
@@ -62,7 +75,9 @@ public class UIWindow : MonoBehaviour
         {
             rectTransform.localScale = Vector3.zero;
             _canvasRectTransform.gameObject.SetActive(true);
-            rectTransform.DOScale(Vector3.one, showDuration).SetEase(showEase);
+            rectTransform.DOScale(Vector3.one, showDuration)
+                .SetEase(showEase)
+                .SetUpdate(true);
         }
     }
 
@@ -78,10 +93,13 @@ public class UIWindow : MonoBehaviour
         }
         else
         {
-            rectTransform.DOScale(Vector3.zero, hideDuration).SetEase(hideEase).OnComplete(() =>
-            {
-                _canvasRectTransform.gameObject.SetActive(false);
-            });
+            rectTransform.DOScale(Vector3.zero, hideDuration)
+                .SetEase(hideEase)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    _canvasRectTransform.gameObject.SetActive(false);
+                });
         }
     }
 }

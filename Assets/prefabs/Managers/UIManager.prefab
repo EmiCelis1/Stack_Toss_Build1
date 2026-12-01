@@ -1878,7 +1878,7 @@ MonoBehaviour:
   _rankButton: {fileID: 924626923543946311}
   _settingsButton: {fileID: 8278093699498242967}
   _exitButton: {fileID: 5448822083297903889}
-  _gameplaySceneName: Gameplay
+  _gameplaySceneName: GameplayScene
   _shopWindowId: shopui
   _rankWindowId: rankui
   _settingsWindowId: settingsui
