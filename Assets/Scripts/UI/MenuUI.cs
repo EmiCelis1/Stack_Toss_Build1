@@ -22,6 +22,8 @@ public class MenuUI : UIWindow
     {
         base.Initialize();
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         _playButton.onClick.AddListener(OnPlayClicked);
         _shopButton.onClick.AddListener(() => UIManager.Instance.ShowWindow(_shopWindowId));
         _rankButton.onClick.AddListener(() => UIManager.Instance.ShowWindow(_rankWindowId));

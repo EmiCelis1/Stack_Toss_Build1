@@ -600,6 +600,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5688882961096050133, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+      propertyPath: _uiWindows.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688882961096050133, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+      propertyPath: '_uiWindows.Array.data[5]'
+      value: 
+      objectReference: {fileID: 8395321788703594634}
+    - target: {fileID: 5688882961096050133, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+      propertyPath: '_uiWindows.Array.data[6]'
+      value: 
+      objectReference: {fileID: 8395321788703594633}
     - target: {fileID: 5837733944349151440, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -717,6 +729,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+--- !u!114 &8395321788703594633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 287520803903561837, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+  m_PrefabInstance: {fileID: 8395321788703594632}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03e0878b5edd1e4cbe27c1f99613761, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseUI
+--- !u!114 &8395321788703594634 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5929183606765296709, guid: 1cbb6033368e8a24aaf4fa6c681fcae9, type: 3}
+  m_PrefabInstance: {fileID: 8395321788703594632}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65d8b0fb8d1c1244ab4d9249468a087d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameUI
 --- !u!1001 &8513130118206498548
 PrefabInstance:
   m_ObjectHideFlags: 0
