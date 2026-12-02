@@ -48,6 +48,9 @@ public class InputManager : MonoBehaviour
     {
         if (Instance != this) return;
 
+        var tapMap = _playerInput.actions.FindActionMap("Tap", throwIfNotFound: true);
+        tapMap.Enable();
+
         var dragMap = _playerInput.actions.FindActionMap("Drag", throwIfNotFound: true);
         dragMap.Enable();
 
