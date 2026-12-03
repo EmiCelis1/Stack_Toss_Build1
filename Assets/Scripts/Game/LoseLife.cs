@@ -16,6 +16,10 @@ public class LoseLife : MonoBehaviour
             ? collision.attachedRigidbody.gameObject
             : collision.gameObject;
 
+        // Ignorar la torre congelada y el bloque aún sujeto a la garra
+        if (block.TryGetComponent<BlockFreezer>(out var freezer) && (freezer.IsFrozen || !freezer.IsReleased))
+            return;
+
         if (block == lastProcessedBlock) return;
         lastProcessedBlock = block;
 

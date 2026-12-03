@@ -30,6 +30,7 @@ public class BlockFreezer : MonoBehaviour
 
     public event Action<BlockFreezer> OnFrozen;
     public bool IsFrozen { get; private set; }
+    public bool IsReleased => isReleased;   // NUEVO
 
     private Rigidbody2D rb;
     private bool isReleased = false;

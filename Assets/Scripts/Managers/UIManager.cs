@@ -21,14 +21,6 @@ public class UIManager : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
     }
 
-    public void RegisterWindow(UIWindow window)
-    {
-        if (window != null && !_uiWindows.Contains(window))
-        {
-            _uiWindows.Add(window);
-        }
-    }
-
     public void UnregisterWindow(UIWindow window)
     {
         if (window != null && _uiWindows.Contains(window))
@@ -37,33 +29,40 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ShowWindow(string windowName)
+    public void RegisterWindow(UIWindow window)
+    {
+        if (window == null) return;
+        _uiWindows.RemoveAll(w => w == null);          // NUEVO: purga entradas muertas
+        if (!_uiWindows.Contains(window))
+            _uiWindows.Add(window);
+    }
+
+    private UIWindow FindWindow(string windowName)
     {
         foreach (var window in _uiWindows)
         {
-            if (window.Id == windowName)
-            {
-                Debug.Log($"Showing window: {windowName}");
-                window.Show();
-                return;
-            }
+            if (window != null && window.Id == windowName)   // NUEVO: ignora destruidas
+                return window;
         }
+        return null;
+    }
 
-        Debug.LogError("Window not found: " + windowName);
+    public void ShowWindow(string windowName)
+    {
+        UIWindow window = FindWindow(windowName);
+        if (window == null) { Debug.LogError("Window not found: " + windowName); return; }
+        Debug.Log($"Showing window: {windowName}");
+        window.Show();
     }
 
     public void HideWindow(string windowName)
     {
-        foreach (var window in _uiWindows)
-        {
-            if (window.Id == windowName)
-            {
-                Debug.Log($"Hiding window: {windowName}");
-                window.Hide();
-                return;
-            }
-        }
-
-        Debug.LogError("Window not found: " + windowName);
+        UIWindow window = FindWindow(windowName);
+        if (window == null) { Debug.LogError("Window not found: " + windowName); return; }
+        Debug.Log($"Hiding window: {windowName}");
+        window.Hide();
     }
+
+   
+    
 }

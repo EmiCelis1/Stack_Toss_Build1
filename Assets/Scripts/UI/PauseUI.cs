@@ -25,10 +25,9 @@ public class PauseUI : UIWindow
 
     public override void Show(bool instant = false)
     {
+        base.Show(instant);      // si falla aquí, no dejamos el juego congelado
         Time.timeScale = 0f;
-        base.Show(instant);
     }
-
     public override void Hide(bool instant = false)
     {
         Time.timeScale = 1f;

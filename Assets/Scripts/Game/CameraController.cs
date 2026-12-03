@@ -23,7 +23,7 @@ public class CameraController : MonoBehaviour
     {
         cameraDeltaY = 0f;
         float camHeight = cam.orthographicSize * 2f;
-        float camBottom = transform.position.y - cam.orthographicSize;
+        float camBottom = targetY - cam.orthographicSize; // usa la meta, no la posición suavizada
         float thresholdY = camBottom + (camHeight * screenThresholdRatio);
 
         // Si el bloque supera el umbral central, subimos la meta de la cámara
@@ -33,6 +33,17 @@ public class CameraController : MonoBehaviour
             targetY += difference;
             cameraDeltaY = difference;
         }
+    }
+
+    // true si la posición queda a los lados o por debajo de la vista (más el margen)
+    public bool IsOutOfView(Vector3 worldPos, float margin)
+    {
+        float halfH = cam.orthographicSize;
+        float halfW = halfH * cam.aspect;
+        Vector3 c = transform.position;
+
+        return Mathf.Abs(worldPos.x - c.x) > halfW + margin ||
+               worldPos.y < c.y - halfH - margin;
     }
 
     private void LateUpdate()

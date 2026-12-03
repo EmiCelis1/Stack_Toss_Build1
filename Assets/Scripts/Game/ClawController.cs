@@ -20,6 +20,7 @@ public class ClawController : MonoBehaviour
 
     private Vector3 anchorPoint;
     private Vector3 lastPosition;
+    private float swingPhase;
     private bool isSwinging = true;
 
     private void Awake()
@@ -32,8 +33,9 @@ public class ClawController : MonoBehaviour
     {
         if (!isSwinging) return;
 
-        // 1. Movimiento del péndulo (nunca se frena)
-        float currentAngle = Mathf.Sin(Time.time * swingSpeed) * maxAngle;
+        // 1. Movimiento del péndulo con fase acumulada: cambiar swingSpeed ya no produce saltos
+        swingPhase += swingSpeed * Time.deltaTime;
+        float currentAngle = Mathf.Sin(swingPhase) * maxAngle;
         float angleRad = currentAngle * Mathf.Deg2Rad;
 
         float xOffset = ropeLength * Mathf.Sin(angleRad);
@@ -64,6 +66,8 @@ public class ClawController : MonoBehaviour
 
     public void UpdateAnchorY(float deltaY)
     {
-        anchorPoint += Vector3.up * deltaY;
+        Vector3 delta = Vector3.up * deltaY;
+        anchorPoint += delta;
+        lastPosition += delta; // el desplazamiento del ancla no es velocidad
     }
 }
