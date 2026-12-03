@@ -25,3 +25,15 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     audioType: 1
+  - name: bong
+    clip: {fileID: 8300000, guid: 4ae2114bf43736e40a63801b02cdffd9, type: 3}
+    loop: 0
+    volume: 1
+    pitch: 1
+    audioType: 1
+  - name: game-ambiance
+    clip: {fileID: 8300000, guid: 57f4b0474d3db4a469d5ebe977c9d28b, type: 3}
+    loop: 1
+    volume: 1
+    pitch: 1
+    audioType: 0

@@ -549,6 +549,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b854060273696f0489d3aa61b615eeab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StackTossUI.SplashScreen
+  menuSceneName: MenuScene
 --- !u!1 &1898060952
 GameObject:
   m_ObjectHideFlags: 0
